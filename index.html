@@ -6,254 +6,774 @@
   <title>Portal Pedagógico | Educ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root { 
-      --escola-laranja: #ff6b00; 
-      --escola-ouro: #d4af37; 
-      --escola-creme: #fffdf5;
-      --escola-cinza-claro: #f4f5f7;
-      --escola-cinza-escuro: #4a4a4a;
+    :root {
+      --escola-laranja: #ff6b00;
+      --escola-laranja-escuro: #e05600;
+      --escola-ouro: #d4af37;
+      --escola-ouro-suave: #fbf6e6;
+      --escola-laranja-suave: #fff3eb;
+      --escola-creme: #fffdf8;
+      --escola-fundo: #f4f6f9;
+      --escola-texto: #2f3542;
+      --escola-muted: #6c757d;
     }
-    
-    body { background-color: var(--escola-cinza-claro); font-family: 'Jost', sans-serif; padding: 40px 15px; }
-    
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at top right, #fff7ef 0%, var(--escola-fundo) 45%, #eef1f6 100%);
+      font-family: 'Jost', sans-serif;
+      color: var(--escola-texto);
+      min-height: 100vh;
+      padding: 36px 16px 56px;
+    }
+
     .oculto { display: none !important; }
 
-    /* CAIXA PRINCIPAL */
-    .hub-container {
-      max-width: 1200px;
-      margin: auto;
+    /* ================= TELA DE LOGIN ================= */
+    .login-wrapper {
+      min-height: calc(100vh - 92px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* TELA DE LOGIN */
     .card-login {
-      max-width: 400px;
-      margin: 10vh auto;
+      width: 100%;
+      max-width: 420px;
       background: #ffffff;
-      padding: 40px 30px;
-      border-radius: 20px;
+      padding: 42px 34px;
+      border-radius: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
       border-top: 6px solid var(--escola-laranja);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      box-shadow: 0 20px 50px rgba(31, 41, 55, 0.08);
     }
 
-    /* BOTÃO GERAL */
-    .btn-theme-primary { 
-      background: linear-gradient(145deg, #ff8226, #e65c00); 
-      color: #fff !important; 
-      border: none; 
-      transition: all 0.2s ease-in-out; 
-    }
-    .btn-theme-primary:hover { 
-      background: linear-gradient(145deg, #e65c00, #cc5200); 
-      transform: translateY(-2px); 
-    }
-
-    /* CARDS DOS SISTEMAS */
-    .card-sistema {
-      background: #ffffff;
-      border-radius: 15px;
-      padding: 30px 20px;
-      text-align: center;
-      text-decoration: none;
-      color: var(--escola-cinza-escuro);
-      border: 1px solid #eaeaea;
-      border-bottom: 4px solid var(--escola-ouro);
-      transition: all 0.3s ease;
-      display: block;
-      height: 100%;
-    }
-    .card-sistema:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(255, 107, 0, 0.15);
-      border-bottom: 4px solid var(--escola-laranja);
-      color: var(--escola-cinza-escuro);
+    .login-badge-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ff852b, var(--escola-laranja));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.28);
     }
 
-    .icon-huge {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    .input-senha-box {
+      position: relative;
+    }
+
+    .input-senha-box .form-control {
+      background-color: #f4f6f9;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 14px 48px 14px 18px;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .input-senha-box .form-control:focus {
+      background-color: #ffffff;
+      border-color: var(--escola-laranja);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.12);
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--escola-muted);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .btn-toggle-pass:hover { color: var(--escola-laranja); }
+
+    .btn-theme-primary {
+      background: linear-gradient(145deg, #ff8226, #e65c00);
+      color: #ffffff !important;
+      border: none;
+      border-radius: 14px;
+      letter-spacing: 0.4px;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.24);
+    }
+
+    .btn-theme-primary:hover {
+      background: linear-gradient(145deg, #e65c00, #cc5200);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 107, 0, 0.32);
+    }
+
+    .erro-login {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= PAINEL PRINCIPAL ================= */
+    .hub-container {
+      max-width: 1240px;
+      margin: 0 auto;
     }
 
     .header-painel {
       background: #ffffff;
-      padding: 20px 30px;
+      padding: 22px 28px;
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(31, 41, 55, 0.05);
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      border: 1px solid #eceef2;
+      border-left: 6px solid var(--escola-laranja);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
       border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      margin-bottom: 40px;
+      background: var(--escola-laranja-suave);
+      color: var(--escola-laranja);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9aa0a6;
+      font-size: 0.9rem;
+    }
+
+    .search-box input {
+      padding: 9px 14px 9px 38px;
+      border-radius: 12px;
+      border: 1px solid #e2e6ec;
+      background: #f8f9fb;
+      font-size: 0.92rem;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--escola-laranja);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+    }
+
+    .btn-sair {
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #f1d4d4;
+      background: #fff8f8;
+      color: #c92a2a;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sair:hover {
+      background: #c92a2a;
+      color: #ffffff;
+      border-color: #c92a2a;
+    }
+
+    .barra-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-left: 6px solid var(--escola-laranja);
+      margin-bottom: 18px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-contador {
+      background: #ffffff;
+      border: 1px solid #e6e9ef;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--escola-muted);
+    }
+
+    /* ================= CARDS DOS SISTEMAS ================= */
+    .card-sistema {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 22px 22px;
+      text-decoration: none;
+      color: var(--escola-texto);
+      border: 1px solid #eaedf2;
+      border-bottom: 4px solid var(--escola-ouro);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-sistema:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(255, 107, 0, 0.12);
+      border-color: rgba(255, 107, 0, 0.25);
+      border-bottom-color: var(--escola-laranja);
+      color: var(--escola-texto);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--escola-ouro-suave);
+      color: var(--escola-ouro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      transition: all 0.25s ease;
+    }
+
+    .card-sistema:hover .icon-box {
+      background: var(--escola-laranja);
+      color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px rgba(255, 107, 0, 0.26);
+    }
+
+    .card-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #adb5bd;
+      background: #f6f7f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-titulo {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--escola-muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .card-footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed #eceff4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--escola-ouro);
+      transition: color 0.2s ease;
+    }
+
+    .card-sistema:hover .card-footer-link {
+      color: var(--escola-laranja);
+    }
+
+    .sem-resultados {
+      background: #ffffff;
+      border: 1px dashed #d5dbe3;
+      border-radius: 18px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--escola-muted);
+    }
+
+    /* TOAST DISCRETO */
+    .toast-custom {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1f2937;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-custom.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 576px) {
+      body { padding: 20px 12px 40px; }
+      .header-painel { padding: 18px; }
+      .search-box { width: 100%; }
+      .header-actions { width: 100%; }
+      .btn-sair { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TELA DE LOGIN CENTRALIZADA -->
-  <div id="telaLogin" class="card-login">
-    <div class="text-center mb-4">
-      <i class="fas fa-th fs-1 mb-3" style="color: var(--escola-laranja);"></i>
-      <h3 class="fw-bold text-dark">Portal Pedagógico</h3>
-      <p class="text-muted small">Acesso Unificado aos Sistemas</p>
+  <!-- TELA DE LOGIN -->
+  <div id="telaLogin" class="login-wrapper">
+    <div class="card-login">
+      <div class="text-center mb-4">
+        <div class="login-badge-icon">
+          <i class="fas fa-th-large"></i>
+        </div>
+        <h3 class="fw-bold text-dark mb-1">Portal Pedagógico</h3>
+        <p class="text-muted small mb-0">Educ Centro de Ensino • Acesso Unificado</p>
+      </div>
+
+      <div id="erroLogin" class="erro-login oculto">
+        <i class="fas fa-circle-exclamation"></i>
+        <span>Senha incorreta. Tente novamente.</span>
+      </div>
+
+      <div class="input-senha-box mb-4">
+        <input
+          type="password"
+          id="pass"
+          class="form-control text-center"
+          placeholder="Digite a senha de acesso"
+          autocomplete="current-password"
+          onkeydown="if(event.key==='Enter') login()"
+          oninput="ocultarErro()"
+        >
+        <button type="button" class="btn-toggle-pass" onclick="alternarSenha()" title="Mostrar ou ocultar senha">
+          <i id="iconeOlho" class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <button class="btn btn-theme-primary w-100 fw-bold py-3 fs-6" onclick="login()">
+        <i class="fas fa-arrow-right-to-bracket me-2"></i>ACESSAR PAINEL
+      </button>
     </div>
-    <div class="mb-4">
-      <input type="password" id="pass" class="form-control form-control-lg bg-light border-0 text-center" placeholder="Senha de Acesso" onkeypress="if(event.key==='Enter') login()">
-    </div>
-    <button class="btn btn-theme-primary w-100 fw-bold py-3 fs-5 rounded-pill" onclick="login()">ACESSAR PAINEL</button>
   </div>
 
   <!-- PAINEL DE SISTEMAS -->
   <div id="telaPainel" class="hub-container oculto">
-    
+
     <!-- CABEÇALHO -->
-    <div class="header-painel">
-      <div>
-        <h3 class="fw-bold m-0 text-dark">Portal Pedagógico</h3>
-        <span class="text-muted small">Selecione a ferramenta desejada abaixo.</span>
+    <header class="header-painel">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div>
+          <h4 class="fw-bold m-0 text-dark">Portal Pedagógico | Educ</h4>
+          <span class="text-muted small">Central unificada de sistemas e gestão escolar</span>
+        </div>
       </div>
-      <button class="btn btn-light border text-danger fw-bold" onclick="sair()"><i class="fas fa-sign-out-alt"></i> Encerrar Sessão</button>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="campoBusca" placeholder="Buscar sistema..." oninput="filtrarCards()">
+        </div>
+        <button class="btn btn-sair" onclick="sair()">
+          <i class="fas fa-sign-out-alt me-1"></i> Encerrar Sessão
+        </button>
+      </div>
+    </header>
+
+    <div class="barra-info">
+      <span class="small fw-semibold text-muted">
+        <i class="fas fa-grid-2 me-1"></i> Selecione a ferramenta desejada abaixo
+      </span>
+      <span class="pill-contador" id="contadorSistemas">12 sistemas disponíveis</span>
     </div>
 
-    <!-- GRADE DE SISTEMAS (4 por linha em telas grandes, ajusta automático no celular) -->
-    <div class="row g-4">
-      
-      <!-- 1. CHECK-IN E TRIAGEM -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/primeirodia-checkin/" target="_blank" class="card-sistema">
-          <i class="fas fa-user-check icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Check-in e Triagem</h5>
-          <p class="text-muted small m-0">Triagem do 1º Dia de Aula e check in de Matrículas</p>
+    <!-- GRADE DE SISTEMAS (ORDEM DEFINIDA) -->
+    <div class="row g-4" id="gradeSistemas">
+
+      <!-- 01. CHECK-IN E TRIAGEM -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/primeirodia-checkin/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-user-check"></i></div>
+              <span class="card-num">01</span>
+            </div>
+            <h5 class="card-titulo">Check-in e Triagem</h5>
+            <p class="card-desc">Triagem do 1º Dia de Aula e check-in de matrículas</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 2. NOTAS -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/notas/" target="_blank" class="card-sistema">
-          <i class="fas fa-chart-bar icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Painel de Notas</h5>
-          <p class="text-muted small m-0">Lançamento e consulta de notas</p>
+      <!-- 02. FREQUÊNCIA DIÁRIA -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/frequenciadiaria/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-calendar-check"></i></div>
+              <span class="card-num">02</span>
+            </div>
+            <h5 class="card-titulo">Frequência Diária</h5>
+            <p class="card-desc">Controle diário de presença e faltas dos alunos</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 3. FREQUÊNCIA DIÁRIA -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/frequenciadiaria/" target="_blank" class="card-sistema">
-          <i class="fas fa-calendar-check icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Frequência Diária</h5>
-          <p class="text-muted small m-0">Controle de presença de alunos</p>
+      <!-- 03. PAINEL DE NOTAS -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/notas/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-chart-bar"></i></div>
+              <span class="card-num">03</span>
+            </div>
+            <h5 class="card-titulo">Painel de Notas</h5>
+            <p class="card-desc">Lançamento, acompanhamento e consulta de notas</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 4. DOCUMENTOS -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/emiss-odedocumentos/" target="_blank" class="card-sistema">
-          <i class="fas fa-file-signature icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Emissão de Documentos</h5>
-          <p class="text-muted small m-0">Declarações e Documentos oficiais</p>
+      <!-- 04. CALENDÁRIO ESCOLAR -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/calendarioescolar/index.html" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-calendar-days"></i></div>
+              <span class="card-num">04</span>
+            </div>
+            <h5 class="card-titulo">Calendário Escolar</h5>
+            <p class="card-desc">Cronograma de práticas, eventos, feriados e horas-aula</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 5. ELABORADOR DE ATIVIDADES -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/elaboradoratividades/" target="_blank" class="card-sistema">
-          <i class="fas fa-pencil-ruler icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Elaborador de Atividades</h5>
-          <p class="text-muted small m-0">Criação e Controle de exercícios</p>
+      <!-- 05. GESTÃO DE ALUNOS -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/gerenciamentodealunosdasatividades/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-users-gear"></i></div>
+              <span class="card-num">05</span>
+            </div>
+            <h5 class="card-titulo">Gestão de Alunos</h5>
+            <p class="card-desc">Gerenciamento de alunos e liberações nas atividades</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 6. FORMULÁRIO -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/formulario/" target="_blank" class="card-sistema">
-          <i class="fas fa-clipboard-list icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Formulários</h5>
-          <p class="text-muted small m-0">Elaboração de Formulários das Práticas</p>
+      <!-- 06. FORMULÁRIOS -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/formulario/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-clipboard-list"></i></div>
+              <span class="card-num">06</span>
+            </div>
+            <h5 class="card-titulo">Formulários</h5>
+            <p class="card-desc">Elaboração e controle de formulários das práticas</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 7. CERTIFICADOS -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/emissor-de-certificado/" target="_blank" class="card-sistema">
-          <i class="fas fa-certificate icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Emissor de Certificados</h5>
-          <p class="text-muted small m-0">Conclusão e Desistência</p>
+      <!-- 07. MATERIAIS E APOSTILAS -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/material-apostila-curso/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-book-open"></i></div>
+              <span class="card-num">07</span>
+            </div>
+            <h5 class="card-titulo">Materiais e Apostilas</h5>
+            <p class="card-desc">Controle de envio e entrega de materiais e apostilas</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 8. MATERIAL & APOSTILA -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/material-apostila-curso/" target="_blank" class="card-sistema">
-          <i class="fas fa-book-open icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Materiais e Apostilas</h5>
-          <p class="text-muted small m-0">Controle do Envio dos Materiais/Apostilas</p>
+      <!-- 08. ELABORADOR DE ATIVIDADES -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/elaboradoratividades/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-pencil-ruler"></i></div>
+              <span class="card-num">08</span>
+            </div>
+            <h5 class="card-titulo">Elaborador de Atividades</h5>
+            <p class="card-desc">Criação, banco de questões e controle de exercícios</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 9. ESTÁGIO E GESTÃO -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/Portal-Estagio-e-Gestao/" target="_blank" class="card-sistema">
-          <i class="fas fa-briefcase icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Estágio e Gestão</h5>
-          <p class="text-muted small m-0">Portal de Estágio e Gestão</p>
+      <!-- 09. EMISSOR DE CERTIFICADOS -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/emissor-de-certificado/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-certificate"></i></div>
+              <span class="card-num">09</span>
+            </div>
+            <h5 class="card-titulo">Emissor de Certificados</h5>
+            <p class="card-desc">Emissão de certificados de conclusão e desistência</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 10. ATIVIDADES ALUNO -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/portaldeatividades_aluno/" target="_blank" class="card-sistema">
-          <i class="fas fa-laptop-file icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Portal do Aluno</h5>
-          <p class="text-muted small m-0">Portal de Atividades do Aluno</p>
+      <!-- 10. ESTÁGIO E GESTÃO -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/Portal-Estagio-e-Gestao/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-briefcase"></i></div>
+              <span class="card-num">10</span>
+            </div>
+            <h5 class="card-titulo">Estágio e Gestão</h5>
+            <p class="card-desc">Portal de acompanhamento de estágios e gestão</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 11. GERENCIAMENTO DE ALUNOS DAS ATIVIDADES -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/gerenciamentodealunosdasatividades/" target="_blank" class="card-sistema">
-          <i class="fas fa-users-gear icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Gestão de Alunos</h5>
-          <p class="text-muted small m-0">Gerenciamento de alunos nas atividades</p>
+      <!-- 11. PORTAL DO ALUNO -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/portaldeatividades_aluno/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-laptop-file"></i></div>
+              <span class="card-num">11</span>
+            </div>
+            <h5 class="card-titulo">Portal do Aluno</h5>
+            <p class="card-desc">Ambiente de atividades e avaliações do aluno</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
-      <!-- 12. CALENDÁRIO ESCOLAR -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <a href="https://pedagogicoeducensino-star.github.io/calendarioescolar/index.html" target="_blank" class="card-sistema">
-          <i class="fas fa-calendar-days icon-huge" style="color: var(--escola-ouro);"></i>
-          <h5 class="fw-bold text-dark mb-2">Calendário Escolar</h5>
-          <p class="text-muted small m-0">Cronograma de Práticas, Feriados e Horas-Aula</p>
+      <!-- 12. EMISSÃO DE DOCUMENTOS (FALTANTE INCLUÍDO POR ÚLTIMO) -->
+      <div class="col-xl-3 col-lg-4 col-md-6 item-sistema">
+        <a href="https://pedagogicoeducensino-star.github.io/emiss-odedocumentos/" target="_blank" rel="noopener noreferrer" class="card-sistema">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fas fa-file-signature"></i></div>
+              <span class="card-num">12</span>
+            </div>
+            <h5 class="card-titulo">Emissão de Documentos</h5>
+            <p class="card-desc">Declarações e documentos oficiais da escola</p>
+          </div>
+          <div class="card-footer-link">
+            <span>Acessar ferramenta</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
         </a>
       </div>
 
     </div>
+
+    <!-- MENSAGEM QUANDO A BUSCA NÃO ENCONTRA NADA -->
+    <div id="semResultados" class="sem-resultados oculto mt-4">
+      <i class="fas fa-search fs-3 mb-2 text-muted"></i>
+      <p class="fw-semibold mb-1 text-dark">Nenhum sistema encontrado</p>
+      <p class="small mb-0">Tente buscar por outro termo ou limpe o campo de pesquisa.</p>
+    </div>
+
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toastCustom" class="toast-custom">
+    <i class="fas fa-check-circle text-success"></i>
+    <span id="toastTexto"></span>
   </div>
 
   <script>
-    // Verifica se já está logado ao atualizar a página (F5)
     window.addEventListener('DOMContentLoaded', () => {
-      if(sessionStorage.getItem("logadoPortalEduc") === "true") {
-        document.getElementById("telaLogin").classList.add("oculto");
-        document.getElementById("telaPainel").classList.remove("oculto");
+      if (sessionStorage.getItem("logadoPortalEduc") === "true") {
+        mostrarPainel();
+      } else {
+        document.getElementById("pass").focus();
       }
     });
 
+    function mostrarPainel() {
+      document.getElementById("telaLogin").classList.add("oculto");
+      document.getElementById("telaPainel").classList.remove("oculto");
+    }
+
+    function ocultarErro() {
+      document.getElementById("erroLogin").classList.add("oculto");
+    }
+
+    function alternarSenha() {
+      const input = document.getElementById("pass");
+      const icone = document.getElementById("iconeOlho");
+      if (input.type === "password") {
+        input.type = "text";
+        icone.classList.replace("fa-eye", "fa-eye-slash");
+      } else {
+        input.type = "password";
+        icone.classList.replace("fa-eye-slash", "fa-eye");
+      }
+    }
+
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById("toastCustom");
+      document.getElementById("toastTexto").textContent = mensagem;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
     function login() {
-      // Mesma senha que usamos nos outros sistemas
-      if(document.getElementById("pass").value === "2490") {
+      const input = document.getElementById("pass");
+      if (input.value.trim() === "2490") {
         sessionStorage.setItem("logadoPortalEduc", "true");
-        document.getElementById("telaLogin").classList.add("oculto");
-        document.getElementById("telaPainel").classList.remove("oculto");
-      } else { 
-        alert("Senha incorreta."); 
+        ocultarErro();
+        mostrarPainel();
+        mostrarToast("Bem-vindo ao Portal Pedagógico!");
+      } else {
+        document.getElementById("erroLogin").classList.remove("oculto");
+        input.focus();
+        input.select();
       }
     }
 
     function sair() {
       sessionStorage.removeItem("logadoPortalEduc");
       location.reload();
+    }
+
+    function filtrarCards() {
+      const termo = document.getElementById("campoBusca").value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+
+      const cards = document.querySelectorAll(".item-sistema");
+      let visiveis = 0;
+
+      cards.forEach(card => {
+        const texto = card.textContent
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        if (texto.includes(termo)) {
+          card.classList.remove("oculto");
+          visiveis++;
+        } else {
+          card.classList.add("oculto");
+        }
+      });
+
+      document.getElementById("contadorSistemas").textContent =
+        visiveis === 1 ? "1 sistema encontrado" : `${visiveis} sistemas disponíveis`;
+
+      document.getElementById("semResultados").classList.toggle("oculto", visiveis > 0);
     }
   </script>
 </body>
